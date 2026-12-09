@@ -61,6 +61,26 @@
         .contact-info i { color: #d4af37; margin-right: 4px; }
         .phone-link { color: #fcf6ba; text-decoration: none; }
 
+        .admin-badge {
+            display: none;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #fcf6ba;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logout-btn {
+            background: rgba(212, 175, 55, 0.15);
+            color: #fcf6ba;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
         .search-container { max-width: 420px; margin: 20px auto 0 auto; padding: 0 12px; position: relative; }
         .search-box {
             width: 100%; background: rgba(26, 26, 26, 0.9); border: 1px solid rgba(212, 175, 55, 0.4);
@@ -135,6 +155,10 @@
             <p><i class="fa-solid fa-location-dot"></i> Mubarakpur, Azamgarh, Uttar Pradesh, India - 276404</p>
             <p><i class="fa-solid fa-phone"></i> Mobile: <a href="tel:+916392380133" class="phone-link">+91 6392380133</a></p>
         </div>
+        <div class="admin-badge" id="adminBadge">
+            <span><i class="fa-solid fa-shield-halved"></i> Admin Mode Active (Download Enabled)</span>
+            <button onclick="logoutAdmin()" class="logout-btn">Logout</button>
+        </div>
     </header>
 
     <div class="search-container">
@@ -156,8 +180,18 @@
 
     <script>
         const isApp = navigator.userAgent.includes("SilkyBazaarApp");
-        const isAdminLoggedIn = localStorage.getItem("silky_admin_logged") === "true";
+        let isAdminLoggedIn = localStorage.getItem("silky_admin_logged") === "true";
         const urlParams = new URLSearchParams(window.location.search);
+
+        function updateAdminUI() {
+            const badge = document.getElementById("adminBadge");
+            if (isAdminLoggedIn || isApp) {
+                badge.style.display = "flex";
+            } else {
+                badge.style.display = "none";
+            }
+        }
+        updateAdminUI();
 
         if (!isApp && !isAdminLoggedIn && urlParams.has('admin')) {
             document.getElementById("admin-login-overlay").style.display = "flex";
@@ -167,36 +201,46 @@
             const pass = document.getElementById("adminPass").value;
             if (pass === "Silky143") {
                 localStorage.setItem("silky_admin_logged", "true");
+                isAdminLoggedIn = true;
                 document.getElementById("admin-login-overlay").style.display = "none";
-                window.location.href = window.location.pathname;
+                updateAdminUI();
+                if (window.location.search) {
+                    window.location.href = window.location.pathname;
+                }
             } else {
                 alert("Wrong password!");
             }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem("silky_admin_logged");
+            isAdminLoggedIn = false;
+            updateAdminUI();
+            window.location.href = window.location.pathname;
         }
 
         const phoneNumber = "916392380133";
         const websiteDomain = "https://silkybazaar.in";
 
         const products = [
-{ name: "Kora Kataan Creem 1001",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Creem%201.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Creem%202.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Creem%203.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Creem%204.jpeg"]},
-{ name: "Kora Kataan Mahroon 1002",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Mahroon%201.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Mahroon%203.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Mahroon%204.png"]},
-{ name: "Kora Kataan Pink 1003",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Pink%201.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Pink%202.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Pink%203.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Pink%204.png"]},
-{ name: "Kora Kataan Red  1004",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Red%201.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Red%202.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Red%203.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Red%204.jpeg"]},
-{ name: "Orgenza Saree",  src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/1.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/1f.jpeg  "]},
-{ name: "Raw Mango Silk Satan Border Blue ",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/1%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%201.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/2%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%202.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/3%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%203.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/4%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%204.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/5%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%205.jpeg"]},
-{ name: "Raw Mango Silk Satan Border Purple ",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/7%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%201.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/6%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%202.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/8%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%203.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/9%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%204.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/10%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%205.jpeg"]},
-{ name: "Raw Mango Silk Satan Border Yellow ",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/11%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%201.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/12%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%202.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/13%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%203.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/14%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%204.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/15%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%205.jpeg"]},
-{ name: "Raw Mango Silk Satan Border Mahroon ",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/16%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%201.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/17%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%202.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/18%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%203.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/19%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%205.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/20%20%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%205.jpeg"]},
-{ name: "Raw Mango Silk Satan Border Pink ",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/21%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%201.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/22%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%202.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/23%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%203.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/24%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%204.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/25%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%205.jpeg"]},
-{ name: "Orgenza Saree",  src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/9.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/8.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/10.png  "]},
-{ name: "Orgenza Saree",  src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/11.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/11f.jpeg  "]},
-{ name: "Orgenza Saree",  src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/2.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/3.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/4.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/5.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/2%2C3%2C4%2Cf2.jpeg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/2%20%2C%203%20%2C%204%20%2C%205%20f.jpeg  "]},
-{ name: "Orgenza Saree",  src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/13.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/12.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/12%2013f.jpeg  "]},
-{ name: "Orgenza Saree",  src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/14.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/14%20f.jpeg  "]},
-{ name: "Orgenza Saree",  src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/6.png"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/6f.jpeg  "]},
-{ name: "Orgenza Saree",  src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/7.png","https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/7f.jpeg  "]},
-
- ];
+            { name: "Kora Kataan Creem 1001", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Creem%201.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Creem%202.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Creem%203.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Creem%204.jpeg"] },
+            { name: "Kora Kataan Mahroon 1002", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Mahroon%201.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Mahroon%203.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Mahroon%204.png"] },
+            { name: "Kora Kataan Pink 1003", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Pink%201.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Pink%202.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Pink%203.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Pink%204.png"] },
+            { name: "Kora Kataan Red  1004", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Red%201.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Red%202.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Red%203.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/Kora%20Kataan%20Red%204.jpeg"] },
+            { name: "Orgenza Saree", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/1.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/1f.jpeg"] },
+            { name: "Raw Mango Silk Satan Border Blue ", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/1%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%201.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/2%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%202.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/3%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%203.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/4%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%204.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/5%20Raw%20Mango%20Silk%20Satan%20Border%20Blue%205.jpeg"] },
+            { name: "Raw Mango Silk Satan Border Purple ", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/7%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%201.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/6%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%202.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/8%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%203.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/9%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%204.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/10%20Raw%20Mango%20Silk%20Satan%20Border%20Purple%205.jpeg"] },
+            { name: "Raw Mango Silk Satan Border Yellow ", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/11%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%201.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/12%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%202.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/13%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%203.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/14%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%204.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/15%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%205.jpeg"] },
+            { name: "Raw Mango Silk Satan Border Mahroon ", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/16%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%201.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/17%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%202.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/18%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%203.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/19%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%205.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/20%20%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%205.jpeg"] },
+            { name: "Raw Mango Silk Satan Border Pink ", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/21%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%201.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/22%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%202.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/23%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%203.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/24%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%204.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/25%20Raw%20Mango%20Silk%20Satan%20Border%20Yellow%205.jpeg"] },
+            { name: "Orgenza Saree", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/9.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/8.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/10.png"] },
+            { name: "Orgenza Saree", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/11.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/11f.jpeg"] },
+            { name: "Orgenza Saree", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/2.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/3.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/4.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/5.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/2%2C3%2C4%2Cf2.jpeg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/2%20%2C%203%20%2C%204%20%2C%205%20f.jpeg"] },
+            { name: "Orgenza Saree", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/13.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/12.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/12%2013f.jpeg"] },
+            { name: "Orgenza Saree", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/14.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/14%20f.jpeg"] },
+            { name: "Orgenza Saree", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/6.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/6f.jpeg"] },
+            { name: "Orgenza Saree", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/7.png", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/7f.jpeg"] }
+        ];
 
         const catalogContainer = document.getElementById("catalog");
 
@@ -208,9 +252,9 @@
             }
 
             items.forEach((product, cardIdx) => {
-                const mediaList = Array.isArray(product.src) ? product.src : [product.src];
+                const mediaList = (Array.isArray(product.src) ? product.src : [product.src]).map(u => u.trim());
                 
-                const defaultMessage = `Hi Silky Bazaar, I want to order this product:\n\n*Product Name:* ${product.name}\n*Catalog Link:* ${websiteDomain}`;
+                const defaultMessage = `Hi Silky Bazaar, I want to order this product:\n\n*Product Name:* ${product.name.trim()}\n*Catalog Link:* ${websiteDomain}`;
                 const defaultWhatsappLink = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(defaultMessage)}`;
 
                 let slidesHTML = "";
@@ -234,16 +278,16 @@
 
                 if (mediaList.length > 1) {
                     counterHTML = `<div class="slide-counter" id="counter-${cardIdx}">1 / ${mediaList.length}</div>`;
-                    expandBtnHTML = `<div class="fullscreen-btn" title="Full View" onclick="event.stopPropagation(); openFullscreenFromActive(${cardIdx}, '${product.name}')"><i class="fa-solid fa-expand"></i></div>`;
+                    expandBtnHTML = `<div class="fullscreen-btn" title="Full View" onclick="event.stopPropagation(); openFullscreenFromActive(${cardIdx}, '${product.name.trim()}')"><i class="fa-solid fa-expand"></i></div>`;
                     dotsContainerHTML = `<div class="carousel-dots">${dotsHTML}</div>`;
                 } else {
                     const isVideo = mediaList[0].toLowerCase().includes('.mp4');
-                    expandBtnHTML = `<div class="fullscreen-btn" title="Full View" onclick="event.stopPropagation(); openFullscreen('${isVideo ? 'video' : 'image'}', '${mediaList[0]}', '${product.name}')"><i class="fa-solid fa-expand"></i></div>`;
+                    expandBtnHTML = `<div class="fullscreen-btn" title="Full View" onclick="event.stopPropagation(); openFullscreen('${isVideo ? 'video' : 'image'}', '${mediaList[0]}', '${product.name.trim()}')"><i class="fa-solid fa-expand"></i></div>`;
                 }
 
                 const productCard = `
                     <div class="reel-card">
-                        <div class="media-box" data-current="0" onclick="handleCardClick(${cardIdx}, ${mediaList.length}, '${product.name}')">
+                        <div class="media-box" data-current="0" onclick="handleCardClick(${cardIdx}, ${mediaList.length}, '${product.name.trim()}')">
                             ${slidesHTML}
                             <div class="display-watermark">SILKY BAZAAR</div>
                             ${expandBtnHTML}
@@ -258,7 +302,7 @@
                             </div>
                             <div class="comment-section">
                                 <input type="text" id="comment-${cardIdx}" class="comment-input" placeholder="कमेंट या सवाल लिखें (उदा: रेट, कलर...)" />
-                                <button onclick="sendCustomComment(${cardIdx}, '${product.name}')" class="comment-btn"><i class="fa-paper-plane"></i> Send</button>
+                                <button onclick="sendCustomComment(${cardIdx}, '${product.name.trim()}')" class="comment-btn"><i class="fa-paper-plane"></i> Send</button>
                             </div>
                         </div>
                     </div>
@@ -411,6 +455,24 @@
         function closeFullscreen() {
             document.getElementById("mediaModal").style.display = "none";
             document.getElementById("modalContainer").innerHTML = "";
+        }
+
+        if (!isApp && !isAdminLoggedIn) {
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) {
+                    document.getElementById("mainBody").style.filter = "blur(25px)";
+                } else {
+                    document.getElementById("mainBody").style.filter = "none";
+                }
+            });
+
+            window.addEventListener("blur", () => {
+                document.getElementById("mainBody").style.filter = "blur(25px)";
+            });
+
+            window.addEventListener("focus", () => {
+                document.getElementById("mainBody").style.filter = "none";
+            });
         }
 
         renderProducts(products);
