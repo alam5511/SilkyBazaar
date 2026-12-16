@@ -103,7 +103,12 @@
         }
         
         .slide-counter { position: absolute; top: 12px; right: 12px; background: rgba(0, 0, 0, 0.65); color: #fcf6ba; border: 1px solid rgba(212, 175, 55, 0.4); padding: 4px 10px; border-radius: 12px; font-size: 11px; z-index: 20; }
-        .fullscreen-btn { position: absolute; top: 12px; left: 12px; background: rgba(0, 0, 0, 0.65); color: #fcf6ba; border: 1px solid rgba(212, 175, 55, 0.4); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; z-index: 20; }
+        .card-download-btn {
+            position: absolute; top: 12px; left: 12px; background: #d4af37; color: #000;
+            border: 1px solid rgba(255, 255, 255, 0.3); width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer;
+            z-index: 20; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+        }
         .carousel-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 20; }
         .dot { width: 6px; height: 6px; background: rgba(255, 255, 255, 0.4); border-radius: 50%; }
         .dot.active { background: #d4af37; width: 16px; border-radius: 10px; }
@@ -118,17 +123,6 @@
         .comment-input { width: 100%; background: #1a1a1a; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; padding: 8px 12px; color: #fff; font-size: 12px; outline: none; }
         .comment-btn { background: rgba(212, 175, 55, 0.15); color: #fcf6ba; border: 1px solid #d4af37; padding: 8px 0; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
 
-        .fullscreen-modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0, 0, 0, 0.95); z-index: 99999; justify-content: center; align-items: center; }
-        .modal-wrapper { position: relative; width: 90%; height: 90%; display: flex; justify-content: center; align-items: center; }
-        .modal-wrapper img, .modal-wrapper video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
-        
-        .modal-download-btn {
-            position: absolute; top: 15px; right: 15px; background: #d4af37; color: #000;
-            width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 20px; z-index: 100000; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.8); border: none;
-        }
-
-        .close-btn { position: absolute; top: 20px; left: 20px; color: #fff; font-size: 32px; font-weight: bold; cursor: pointer; z-index: 100000; background: rgba(0,0,0,0.5); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
         .no-results { text-align: center; color: #888; font-size: 14px; margin-top: 30px; }
         footer { text-align: center; padding: 25px 15px; margin-top: 30px; border-top: 1px solid rgba(212, 175, 55, 0.2); background: #0d0d0d; }
         .footer-brand { font-family: 'Cinzel', serif; font-size: 18px; color: #d4af37; letter-spacing: 2px; margin-bottom: 6px; }
@@ -168,11 +162,6 @@
 
     <div class="reel-container" id="catalog"></div>
 
-    <div class="fullscreen-modal" id="mediaModal">
-        <span class="close-btn" onclick="closeFullscreen()">&times;</span>
-        <div class="modal-wrapper" id="modalContainer"></div>
-    </div>
-
     <footer>
         <div class="footer-brand">SILKY BAZAAR</div>
         <div class="footer-text">© Mubarakpur Silk Sarees & Suit Collection. All Rights Reserved.</div>
@@ -204,6 +193,7 @@
                 isAdminLoggedIn = true;
                 document.getElementById("admin-login-overlay").style.display = "none";
                 updateAdminUI();
+                renderProducts(products);
                 if (window.location.search) {
                     window.location.href = window.location.pathname;
                 }
@@ -216,6 +206,7 @@
             localStorage.removeItem("silky_admin_logged");
             isAdminLoggedIn = false;
             updateAdminUI();
+            renderProducts(products);
             window.location.href = window.location.pathname;
         }
 
@@ -223,11 +214,11 @@
         const websiteDomain = "https://silkybazaar.in";
 
         const products = [
-     { name: "74  Raw Mango pure handloom silk",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/70%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/71%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/74%20Raw%20Mango%20pure%20handloom%20silk.jpg"]},
-{ name: "79  Raw Mango pure handloom silk",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/75%20%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/76%20%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/77%20%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/78%20%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/79%20%20Raw%20Mango%20pure%20handloom%20silk.jpg"]},
-{ name: "59 Raw Mango pure handloom silk",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/67%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/68%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/69%20Raw%20Mango%20pure%20handloom%20silk.jpg"]},
-{ name: "65 Raw Mango pure handloom silk",  src: [" https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/63%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/64%20Raw%20Mango%20pure%20handloom%20silk.jpg"," https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/65%20Raw%20Mango%20pure%20handloom%20silk.jpg"]},
-     ];
+            { name: "74  Raw Mango pure handloom silk", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/70%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/71%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/74%20Raw%20Mango%20pure%20handloom%20silk.jpg"] },
+            { name: "79  Raw Mango pure handloom silk", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/75%20%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/76%20%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/77%20%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/78%20%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/79%20%20Raw%20Mango%20pure%20handloom%20silk.jpg"] },
+            { name: "59 Raw Mango pure handloom silk", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/67%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/68%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/69%20Raw%20Mango%20pure%20handloom%20silk.jpg"] },
+            { name: "65 Raw Mango pure handloom silk", src: ["https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/63%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/64%20Raw%20Mango%20pure%20handloom%20silk.jpg", "https://raw.githubusercontent.com/alam5511/SilkyBazaar/main/65%20Raw%20Mango%20pure%20handloom%20silk.jpg"] }
+        ];
 
         const catalogContainer = document.getElementById("catalog");
 
@@ -260,24 +251,24 @@
                 });
 
                 let counterHTML = "";
-                let expandBtnHTML = "";
+                let downloadBtnHTML = "";
                 let dotsContainerHTML = "";
 
                 if (mediaList.length > 1) {
                     counterHTML = `<div class="slide-counter" id="counter-${cardIdx}">1 / ${mediaList.length}</div>`;
-                    expandBtnHTML = `<div class="fullscreen-btn" title="Full View" onclick="event.stopPropagation(); openFullscreenFromActive(${cardIdx}, '${product.name.trim()}')"><i class="fa-solid fa-expand"></i></div>`;
                     dotsContainerHTML = `<div class="carousel-dots">${dotsHTML}</div>`;
-                } else {
-                    const isVideo = mediaList[0].toLowerCase().includes('.mp4');
-                    expandBtnHTML = `<div class="fullscreen-btn" title="Full View" onclick="event.stopPropagation(); openFullscreen('${isVideo ? 'video' : 'image'}', '${mediaList[0]}', '${product.name.trim()}')"><i class="fa-solid fa-expand"></i></div>`;
+                }
+
+                if (isApp || isAdminLoggedIn) {
+                    downloadBtnHTML = `<button type="button" class="card-download-btn" title="Watermark ke sath save karein" onclick="event.stopPropagation(); downloadActiveSlide(${cardIdx})"><i class="fa-solid fa-download"></i></button>`;
                 }
 
                 const productCard = `
                     <div class="reel-card">
-                        <div class="media-box" data-current="0" onclick="handleCardClick(${cardIdx}, ${mediaList.length}, '${product.name.trim()}')">
+                        <div class="media-box" data-current="0" onclick="handleCardClick(${cardIdx}, ${mediaList.length})">
                             ${slidesHTML}
                             <div class="display-watermark">SILKY BAZAAR</div>
-                            ${expandBtnHTML}
+                            ${downloadBtnHTML}
                             ${counterHTML}
                             ${dotsContainerHTML}
                         </div>
@@ -298,15 +289,9 @@
             });
         }
 
-        function handleCardClick(cardIdx, totalSlides, productName) {
+        function handleCardClick(cardIdx, totalSlides) {
             if (totalSlides > 1) {
                 changeSlide(cardIdx, 1, totalSlides);
-            } else {
-                const mediaBox = document.querySelectorAll('.media-box')[cardIdx];
-                const img = mediaBox.querySelector('img');
-                const video = mediaBox.querySelector('video');
-                if (video) openFullscreen('video', video.getAttribute('src'), productName);
-                else if (img) openFullscreen('image', img.getAttribute('src'), productName);
             }
         }
 
@@ -325,17 +310,17 @@
             if (counterEl) counterEl.innerText = `${current + 1} / ${totalSlides}`;
         }
 
-        function openFullscreenFromActive(cardIdx, productName) {
-            event.stopPropagation();
+        function downloadActiveSlide(cardIdx) {
             const mediaBox = document.querySelectorAll('.media-box')[cardIdx];
             const current = parseInt(mediaBox.getAttribute('data-current'));
             const activeSlide = document.getElementById(`slide-${cardIdx}-${current}`);
             if (!activeSlide) return;
             const img = activeSlide.querySelector('img');
             const video = activeSlide.querySelector('video');
-
-            if (video) openFullscreen('video', video.getAttribute('src'), productName);
-            else if (img) openFullscreen('image', img.getAttribute('src'), productName);
+            const url = video ? video.getAttribute('src') : (img ? img.getAttribute('src') : '');
+            if (url) {
+                downloadMediaWithWatermark(url);
+            }
         }
 
         function filterProducts() {
@@ -408,40 +393,6 @@
             } catch (err) {
                 window.open(url, '_blank');
             }
-        }
-
-        function openFullscreen(type, mediaSrc, mediaTitle) {
-            const modal = document.getElementById("mediaModal");
-            const container = document.getElementById("modalContainer");
-
-            let downloadButtonHTML = "";
-            if (isApp || isAdminLoggedIn) {
-                downloadButtonHTML = `
-                    <button onclick="downloadMediaWithWatermark('${mediaSrc}')" class="modal-download-btn" title="Watermark ke sath save karein">
-                        <i class="fa-solid fa-download"></i>
-                    </button>
-                `;
-            }
-
-            if (type === 'video') {
-                container.innerHTML = `
-                    ${downloadButtonHTML}
-                    <div class="display-watermark" style="font-size:28px;">SILKY BAZAAR</div>
-                    <video src="${mediaSrc}" controls autoplay style="max-width:100%; max-height:100%; object-fit:contain; border-radius:8px;"></video>
-                `;
-            } else {
-                container.innerHTML = `
-                    ${downloadButtonHTML}
-                    <div class="display-watermark" style="font-size:28px;">SILKY BAZAAR</div>
-                    <img src="${mediaSrc}" alt="Full View" style="max-width:100%; max-height:100%; object-fit:contain; border-radius:8px;">
-                `;
-            }
-            modal.style.display = "flex";
-        }
-
-        function closeFullscreen() {
-            document.getElementById("mediaModal").style.display = "none";
-            document.getElementById("modalContainer").innerHTML = "";
         }
 
         if (!isApp && !isAdminLoggedIn) {
